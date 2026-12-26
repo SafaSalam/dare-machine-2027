@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dare machine 2027</title>
+  <meta name="description" content="Twist the knob, get a dare, and fill a sticker book with your 2027.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delicious+Handrawn&family=Shantell+Sans:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main>
+    <div class="graph-page">
+      <button id="mute" type="button" class="plain"><span class="label">Sound on</span></button>
+      <div id="machine">
+        <svg viewBox="0 0 53 73" role="img" aria-label="A blue pixel-art capsule machine with a glass globe full of capsules, a big knob and a chute">
+          <g class="doodles">
+            <path d="M2.2 8.1q6-.9 12-.3t8.5-.4M3.5 47.5c-1.8 3.4.4 5.3 4.6 4.3M6.6 50.2l1.7 1.5-1.3 1.9"/>
+            <path d="M46 5l.8 2.3 2.4.1-1.9 1.5.7 2.4-2-1.4-2.1 1.3.7-2.4-1.8-1.5 2.4-.1z" fill="#ffd23c"/>
+            <path d="M41 3.3c.9-1.1 1.9-.1 1.2.8M39 10.5q1 .8 2.1 0M50.6 14.5l1.3 1.3M51.9 14.5l-1.3 1.3"/>
+            <path d="M2.5 19c2-.7 2.6 1.3 1 1.6-1.7.3-1.8-2.4.5-2.7 2.7-.3 3.3 3.3.6 4.1"/>
+            <path d="M3 34c.6 1.4-.6 2 .1 3.3M48.5 36c.9 1.2-.4 2 .5 3.2s-.4 2 .5 3.2"/>
+            <path d="M1.5 70.9q12-.5 25-.1t25-.2M6 71.9q8-.3 17 0M34 72q6-.4 12 0"/>
+          </g>
+          <text id="machine-says" x="2.2" y="6.4" font-size="4"></text>
+          <text x="1.2" y="45.8" font-size="3.2">twist!</text>
+          <g id="machine-art" transform="translate(0 9) scale(.5)" shape-rendering="crispEdges"></g>
+        </svg>
+        <button id="knob" type="button" aria-label="Twist the knob"></button>
+      </div>
+    </div>
+
+    <div class="pink-page">
+      <h1>Twist the knob, get a dare</h1>
+
+      <div id="sizes" role="group" aria-label="Size of dare"></div>
+
+      <section id="card" data-ink="#fff" aria-label="Your dare">
+        <div id="dare-art"></div>
+        <div class="card-words">
+          <p id="dare" aria-live="polite"></p>
+          <div class="row">
+            <button id="accept" type="button" data-ink="none #ffd23c" hidden><span class="label">I’m in</span></button>
+            <button id="twist" type="button" data-ink="none"><span class="label">Twist the knob</span></button>
+            <button id="bin" type="button" class="plain" hidden><span class="label">Bin my dare</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="book" aria-labelledby="book-title">
+        <div class="book-head">
+          <h2 id="book-title">My 2027 stickers</h2>
+          <span id="tally"></span>
+          <span id="score"></span>
+        </div>
+        <ul id="stickers"></ul>
+      </section>
+
+      <form id="own-form">
+        <label for="own">Add a dare of your own</label>
+        <div class="row">
+          <div class="written"><input id="own" maxlength="44" autocomplete="off" placeholder="Dance in the supermarket"></div>
+          <button data-ink="#fff"><span class="label">Drop it in</span></button>
+        </div>
+      </form>
+
+      <footer>
+        <button id="save-picture" type="button" data-ink="none"><span class="label">Save my stickers as a picture</span></button>
+        <button id="back-up" type="button" class="plain"><span class="label">Back up</span></button>
+        <button id="restore" type="button" class="plain"><span class="label">Restore</span></button>
+        <input id="restore-file" type="file" accept="application/json,.json" aria-label="Backup file" hidden>
+        <p>Your stickers live in this browser only. Back up now and then to keep them safe.</p>
+        <p id="unsaved" role="alert" hidden>This browser isn’t letting the machine save. Back up before you leave.</p>
+      </footer>
+    </div>
+  </main>
+
+  <dialog id="sticker-dialog" aria-labelledby="sticker-name">
+    <form data-ink="#fff">
+      <button id="close-sticker" type="button" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 3q7 6 14 14M17 3Q9 9 3 17"/></svg></button>
+      <div id="sticker-art"></div>
+      <h2 id="sticker-name"></h2>
+      <label for="done-date">When did you do it?</label>
+      <div class="written"><input id="done-date" type="date" required></div>
+      <label for="memory">One line to remember it by</label>
+      <div class="written"><input id="memory" maxlength="120" autocomplete="off" placeholder="It rained. Worth it."></div>
+      <div class="row">
+        <button id="did-it" data-ink="none #ffd23c"><span class="label">I did it!</span></button>
+        <button id="not-done" type="button" class="plain"><span class="label">Not done yet</span></button>
+        <button id="take-out" type="button" class="plain"><span class="label">Take it out</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+  <noscript>The dare machine needs JavaScript to turn.</noscript>
+</body>
+</html>
