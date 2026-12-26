@@ -1,0 +1,11 @@
+{
+  "name": "dare-machine-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A pixel-art capsule machine that hands out dares for 2027.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}
