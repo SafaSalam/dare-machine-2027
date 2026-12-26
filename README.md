@@ -2,6 +2,8 @@
 
 A bucket list you don't have to think up. Twist the knob on a pixel-art capsule machine, get a dare, and fill a hand-drawn sticker book with your 2027.
 
+**[Play it here](https://safasalam.github.io/dare-machine-2027/)**
+
 ## How it plays
 
 - Pick a size (tiny, weekend or big leap) and twist the knob. There are 27 dares to start with.
