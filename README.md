@@ -9,6 +9,8 @@ A bucket list you don't have to think up. Twist the knob on a pixel-art capsule 
 
 **[Play it here](https://safasalam.github.io/dare-machine-2027/)**
 
+![A pixel-art capsule machine next to a page of stickers](docs/screenshots/machine.png)
+
 ## How it plays
 
 - Pick a size (tiny, weekend or big leap) and twist the knob. There are 27 dares to start with.
