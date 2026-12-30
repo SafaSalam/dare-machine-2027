@@ -1,8 +1,15 @@
 # Dare machine 2027
 
+[![Play](https://img.shields.io/badge/Play-2EA44F)](https://safasalam.github.io/dare-machine-2027/)
+[![CI](https://github.com/SafaSalam/dare-machine-2027/actions/workflows/test.yml/badge.svg)](https://github.com/SafaSalam/dare-machine-2027/actions/workflows/test.yml)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![HTML and CSS](https://img.shields.io/badge/HTML%20and%20CSS-E34F26?logo=html5&logoColor=white)
+
 A bucket list you don't have to think up. Twist the knob on a pixel-art capsule machine, get a dare, and fill a hand-drawn sticker book with your 2027.
 
 **[Play it here](https://safasalam.github.io/dare-machine-2027/)**
+
+![A pixel-art capsule machine next to a page of stickers](docs/screenshots/machine.png)
 
 ## How it plays
 
