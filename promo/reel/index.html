@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dare machine reel</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delicious+Handrawn&family=Shantell+Sans:wght@800&display=block">
+  <style>body{margin:0;background:#1b2566;display:grid;place-items:center;height:100vh}canvas{height:100vh}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { FRAMES, draw } from './reel.js';
+const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+await Promise.all(["400 90px 'Delicious Handrawn'", "800 90px 'Shantell Sans'"].map(f => document.fonts.load(f).then(got => { if (!got.length) throw new Error(`Font missing: ${f}`); })));
+window.frameJpeg = n => { draw(ctx, n); return canvas.toDataURL('image/jpeg', 0.96).split(',')[1]; };
+window.ready = true;
+if (!new URLSearchParams(location.search).has('render')) {
+  const start = performance.now();
+  requestAnimationFrame(function tick(now) { draw(ctx, Math.floor((now - start) / 1000 * 30) % FRAMES); requestAnimationFrame(tick); });
+}
+</script>
+</body>
+</html>
