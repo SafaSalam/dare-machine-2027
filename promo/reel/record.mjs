@@ -61,7 +61,7 @@ await page.addInitScript(book => {
 await page.goto(`http://127.0.0.1:${server.address().port}/promo/reel/stage.html`);
 const app = page.frames()[1];
 await app.waitForSelector('#twist .ink');
-await page.evaluate(() => document.fonts.load("700 58px 'Shantell Sans'"));
+await page.evaluate(() => document.fonts.load("700 68px 'Shantell Sans'"));
 await app.evaluate(() => Promise.all(["32px 'Delicious Handrawn'", "500 17px 'Shantell Sans'", "700 17px 'Shantell Sans'"].map(f => document.fonts.load(f))));
 await page.clock.pauseAt(START);
 
@@ -81,6 +81,7 @@ async function frame() {
     dot.left = `${t.x}px`; dot.top = `${t.y}px`; dot.opacity = t.show; dot.transform = `scale(${1 - t.press * 0.22})`;
     if (words.textContent !== c.text) words.textContent = c.text;
     words.style.opacity = c.fade;
+    words.style.transform = `scale(${0.92 + c.fade * 0.08})`;
   }, { touch, caption });
   writeFileSync(join(SHOTS, `${String(shot++).padStart(4, '0')}.jpg`), await page.screenshot({ type: 'jpeg', quality: 95 }));
 }
@@ -127,45 +128,47 @@ async function type(selector, text) {
 }
 
 /* ---- the take ---- */
-caption.text = caption.next = 'I made a machine that gives me dares for 2027';
-await wait(1.3);
+caption.text = caption.next = 'this machine decides what I do in 2027';
+await wait(1.4);
 await tap('#knob');
-await wait(1.9);
-await wait(1.5); // read "Throw a party for no reason"
-say('not feeling it? twist again');
-await wait(0.6);
-await tap('#twist');
-await wait(1.5);
-await wait(1.3); // read "Build a grown-up blanket fort"
-say('okay, I’ll do that one');
-await wait(0.4);
-await tap('#accept');
-await wait(0.7);
-await scrollTo('#book', 40, 1.4);
-say('it goes in my sticker book');
-await wait(1.7);
-say('once I’ve done it, I write one line about it');
+say('whatever comes out,\nI have to do it');
+await wait(2);
+say('a party??\nfor NO reason??');
+await wait(1.8);
+say('okay I get ONE redo');
 await wait(0.5);
-await tap('button[data-id=blanket-fort]');
+await tap('#twist');
+await wait(1.6);
+say('A BLANKET FORT.\nI’m so in');
+await wait(1.5);
+await tap('#accept');
+say('no backing out now');
 await wait(0.8);
+await scrollTo('#book', 40, 1.3);
+say('it sits here all faded until I actually do it');
+await wait(2.2);
+await tap('button[data-id=blanket-fort]');
+say('did it! now I have to\nconfess how it went');
+await wait(1);
 await tap('#memory');
 await wait(0.2);
 await type('#memory', 'fell on us twice. 10/10.');
-await wait(0.5);
+await wait(0.6);
 await tap('#did-it');
-await wait(0.4);
-say('and the sticker colours in');
-await wait(2.2);
-say('I can add my own dares too');
+say('LOOK. it got its colours!!');
+await wait(2.3);
+say('you can sneak in your own dares too');
 await scrollTo('#own-form', 330, 1.2);
 await tap('#own');
 await type('#own', 'learn to whistle');
 await wait(0.3);
 await tap('#own-form button');
+await wait(1);
+say('your turn.\nwhat did YOU get?');
+await scrollTo('.graph-page', 0, 1.5);
 await wait(1.3);
-say('it’s free and there’s no sign-up. link in bio');
-await scrollTo('.graph-page', 0, 1.7);
-await wait(2.3);
+say('it’s free, link in bio.\nno chickening out');
+await wait(2.4);
 
 const events = { seconds: now(), taps, keys, tones: await page.evaluate(start => window.tones.map(t => ({ ...t, at: (t.at - start) / 1000 })), START) };
 await browser.close();
