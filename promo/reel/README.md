@@ -1,16 +1,16 @@
 # Launch reel
 
-A 20-second vertical video (1080 x 1920, 30 fps) drawn from the game's own art. Everything, music included, is made in code.
+A vertical video (1080 x 1920, 30 fps) of the real game being used, in one continuous take.
 
-- `reel.js`: the story, scene by scene
-- `kit.js`: easing, captions and wobbly lines
-- `music.py`: the soundtrack, 120 BPM, cut to the picture
-- `POST.md`: caption, first comment and alt text
+- `record.mjs`: plays the game with real taps and typing, and films it
+- `stage.html`: the backdrop, caption and phone frame around the game
+- `sound.py`: the game's own sounds where they happened, over a quiet kalimba
+- `POST.md`: caption and alt text
 
-Open `promo/reel/` while `npm start` is running for a silent preview. To render `promo/out/dare-machine-reel.mp4` you need ffmpeg, Python with NumPy, and Playwright installed where Node can find it:
+The sticker book starts with sample stickers, and the two dares that come out are chosen in advance. Everything else is the game as it ships.
+
+To make `promo/out/dare-machine-real.mp4` you need ffmpeg, Python with NumPy, and Playwright installed where Node can find it:
 
 ```bash
-node promo/reel/render.mjs
+node promo/reel/record.mjs
 ```
-
-Add frame numbers to render only those as stills.
