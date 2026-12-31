@@ -2,13 +2,19 @@
 
 ## Caption
 
-I don't keep resolutions so I made a machine that gives me dares instead.
+I'm letting a capsule machine run my 2027 and it's already told me to throw a party for no reason 😭
 
-you twist it, it picks one, and when you've done it you write one line about how it went.
+the rules: twist it, do whatever comes out, then confess how it went in one line.
 
-it's free and there's no sign-up, link in bio. tell me what you get
+twist it once and comment what you got. no redos (I had one, you don't)
 
-#bucketlist #2027 #pixelart
+free, no sign-up, link in bio
+
+#2027 #bucketlist #newyear #pixelart
+
+## Pinned comment
+
+first dare you get is the one you're doing. what is it 👇
 
 ## Alt text
 
