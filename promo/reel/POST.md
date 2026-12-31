@@ -2,11 +2,11 @@
 
 ## Caption
 
-I'm letting a capsule machine run my 2027 and it's already told me to throw a party for no reason 😭
+I make terrible decisions so I built a machine to make them for me
 
-the rules: twist it, do whatever comes out, then confess how it went in one line.
+it told me to throw a party. I know 3 people.
 
-twist it once and comment what you got. no redos (I had one, you don't)
+twist it and comment your dare. first one you get is the one you do, no crying
 
 free, no sign-up, link in bio
 
@@ -14,7 +14,7 @@ free, no sign-up, link in bio
 
 ## Pinned comment
 
-first dare you get is the one you're doing. what is it 👇
+what did it give you. be honest 👇
 
 ## Alt text
 
