@@ -61,36 +61,46 @@ await page.addInitScript(book => {
 await page.goto(`http://127.0.0.1:${server.address().port}/promo/reel/stage.html`);
 const app = page.frames()[1];
 await app.waitForSelector('#twist .ink');
-await page.evaluate(() => document.fonts.load("700 68px 'Shantell Sans'"));
+await page.evaluate(() => document.fonts.load("700 84px 'Shantell Sans'"));
 await app.evaluate(() => Promise.all(["32px 'Delicious Handrawn'", "500 17px 'Shantell Sans'", "700 17px 'Shantell Sans'"].map(f => document.fonts.load(f))));
 await page.clock.pauseAt(START);
 
 /* ---- camera ---- */
 let shot = 0;
 const touch = { x: 860, y: 1500, show: 0, press: 0 };
-const caption = { text: '', next: '', fade: 1 };
+const caption = { text: '', since: 0, until: 0 }, lines = [];
 const keys = [], taps = [];
 async function frame() {
   await page.clock.runFor(Math.round((shot + 1) * 1000 / FPS) - Math.round(shot * 1000 / FPS));
-  if (caption.next !== caption.text) {
-    caption.fade -= 0.25;
-    if (caption.fade <= 0) { caption.text = caption.next; caption.fade = 0; }
-  } else caption.fade = Math.min(1, caption.fade + 0.2);
-  await page.evaluate(({ touch: t, caption: c }) => {
+  // Captions wait their turn, and stay up just long enough to read.
+  if (lines.length && shot >= caption.until) {
+    caption.text = lines.shift();
+    caption.since = shot;
+    caption.until = shot + Math.round((0.42 + caption.text.length * 0.034) * FPS);
+  }
+  await page.evaluate(({ touch: t, text, size }) => {
     const dot = document.getElementById('touch').style, words = document.getElementById('caption');
     dot.left = `${t.x}px`; dot.top = `${t.y}px`; dot.opacity = t.show; dot.transform = `scale(${1 - t.press * 0.22})`;
-    if (words.textContent !== c.text) words.textContent = c.text;
-    words.style.opacity = c.fade;
-    words.style.transform = `scale(${0.92 + c.fade * 0.08})`;
-  }, { touch, caption });
+    if (words.textContent !== text) words.textContent = text;
+    words.style.transform = `scale(${size})`;
+  }, { touch, text: caption.text, size: [1.12, 1.06, 1.02][shot - caption.since] ?? 1 });
   writeFileSync(join(SHOTS, `${String(shot++).padStart(4, '0')}.jpg`), await page.screenshot({ type: 'jpeg', quality: 95 }));
 }
 const now = () => shot / FPS;
 const ease = t => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
-const say = text => { caption.next = text; };
+const say = (...text) => { lines.push(...text); };
 async function during(seconds, each = () => {}) {
   const n = Math.max(1, Math.round(seconds * FPS));
   for (let i = 1; i <= n; i++) { await each(i / n); await frame(); }
+}
+/** Let the captions catch up, plus a little extra. */
+async function read(extra = 0) {
+  while (lines.length || shot < caption.until) await wait(1 / FPS);
+  if (extra) await wait(extra);
+}
+/** Until the capsule drops and the dare is showing. */
+async function landed() {
+  while (!(await app.locator('#accept').isVisible())) await wait(1 / FPS);
 }
 const wait = seconds => during(seconds, () => { touch.show = Math.max(0, touch.show - 0.08); });
 
@@ -123,52 +133,52 @@ async function type(selector, text) {
   for (const [i, letter] of [...text].entries()) {
     await app.locator(selector).pressSequentially(letter);
     keys.push(now());
-    await during(letter === ' ' ? 0.13 : letter === '.' ? 0.25 : [0.07, 0.1, 0.07, 0.07, 0.13][i % 5], () => { touch.show = Math.max(0, touch.show - 0.12); });
+    await during(letter === ' ' ? 0.1 : letter === '.' ? 0.17 : [0.07, 0.07, 0.035, 0.07, 0.1][i % 5], () => { touch.show = Math.max(0, touch.show - 0.12); });
   }
 }
 
 /* ---- the take ---- */
-caption.text = caption.next = 'this machine decides what I do in 2027';
-await wait(1.4);
-await tap('#knob');
-say('whatever comes out,\nI have to do it');
-await wait(2);
-say('a party??\nfor NO reason??');
-await wait(1.8);
-say('okay I get ONE redo');
-await wait(0.5);
-await tap('#twist');
-await wait(1.6);
-say('A BLANKET FORT.\nI’m so in');
+say('I make terrible decisions', 'so this machine\nmakes them now');
 await wait(1.5);
-await tap('#accept');
-say('no backing out now');
-await wait(0.8);
-await scrollTo('#book', 40, 1.3);
-say('it sits here all faded until I actually do it');
-await wait(2.2);
-await tap('button[data-id=blanket-fort]');
-say('did it! now I have to\nconfess how it went');
-await wait(1);
-await tap('#memory');
-await wait(0.2);
+await tap('#knob', { travel: 0.45 });
+say('please be a nap');
+await landed();
+say('a PARTY??', 'I know 3 people');
+await read(0.1);
+say('next.');
+await tap('#twist', { travel: 0.4 });
+say('something for\ncowards pls');
+await landed();
+say('BLANKET FORT', 'I’ve trained for this', 'since I was 6');
+await read();
+await tap('#accept', { travel: 0.4 });
+say('legally binding btw');
+await wait(0.5);
+await scrollTo('#book', 40, 0.9);
+say('now it sits here', 'all faded', 'judging me');
+await read(0.1);
+say('one (1) fort later');
+await tap('button[data-id=blanket-fort]', { travel: 0.45 });
+await read();
+await tap('#memory', { travel: 0.4 });
+say('my official statement:');
 await type('#memory', 'fell on us twice. 10/10.');
-await wait(0.6);
-await tap('#did-it');
-say('LOOK. it got its colours!!');
-await wait(2.3);
-say('you can sneak in your own dares too');
-await scrollTo('#own-form', 330, 1.2);
-await tap('#own');
-await type('#own', 'learn to whistle');
-await wait(0.3);
-await tap('#own-form button');
-await wait(1);
-say('your turn.\nwhat did YOU get?');
-await scrollTo('.graph-page', 0, 1.5);
-await wait(1.3);
-say('it’s free, link in bio.\nno chickening out');
-await wait(2.4);
+say('architect of the year');
+await read();
+await tap('#did-it', { travel: 0.4 });
+say('IT GOT ITS COLOURS', 'I have peaked');
+await read(0.2);
+say('add your own dares', 'mine’s ambitious');
+await scrollTo('#own-form', 330, 0.9);
+await tap('#own', { travel: 0.4 });
+await type('#own', 'out-nap the cat');
+say('she’s undefeated');
+await wait(0.5);
+await tap('#own-form button', { travel: 0.35 });
+say('ok your turn');
+await scrollTo('.graph-page', 0, 1.1);
+say('first dare you get\nis the one you do', 'no crying', 'it’s free. link in bio');
+await read(0.8);
 
 const events = { seconds: now(), taps, keys, tones: await page.evaluate(start => window.tones.map(t => ({ ...t, at: (t.at - start) / 1000 })), START) };
 await browser.close();
