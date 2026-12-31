@@ -147,7 +147,7 @@ say('a PARTY??', 'I know 3 people');
 await read(0.1);
 say('next.');
 await tap('#twist', { travel: 0.4 });
-say('something for\ncowards pls');
+say('something\nindoors pls');
 await landed();
 say('BLANKET FORT', 'I’ve trained for this', 'since I was 6');
 await read();
